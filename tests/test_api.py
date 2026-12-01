@@ -31,6 +31,17 @@ def test_submit_lead(client):
     assert leads["total_leads"] == 1
 
 
+def test_leads_dashboard_password(client, settings):
+    client.post("/api/leads", json={"session_id": "t", "name": "Ann", "email": "ann@x.com",
+                                    "service": "Market Landscaping"})
+    assert client.get("/api/leads").status_code == 401
+    assert client.get("/api/leads", headers={"X-Leads-Password": "wrong"}).status_code == 401
+    ok = client.get("/api/leads", headers={"X-Leads-Password": settings.leads_password})
+    assert ok.status_code == 200 and ok.json()["leads"][0]["email"] == "ann@x.com"
+    page = client.get("/leads")  # the page loads without the password but contains no lead data
+    assert page.status_code == 200 and "/api/leads" in page.text and "ann@x.com" not in page.text
+
+
 def test_admin_auth_protection(client):
     assert client.get("/api/admin/leads").status_code == 401
     assert client.get("/api/admin/leads", headers={"X-Admin-API-Key": "wrong"}).status_code == 401

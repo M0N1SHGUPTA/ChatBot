@@ -19,3 +19,14 @@ def require_admin(
     if not x_admin_api_key or not secrets.compare_digest(x_admin_api_key, expected):
         raise HTTPException(status_code=401, detail="Unauthorized: Missing or invalid 'X-Admin-API-Key' header.")
     return True
+
+
+def require_leads_password(
+    x_leads_password: Optional[str] = Header(None, alias="X-Leads-Password"),
+    container: Container = Depends(get_container),
+) -> bool:
+    """Simple password gate for the /leads dashboard's data endpoint."""
+    expected = container.settings.leads_password
+    if not x_leads_password or not secrets.compare_digest(x_leads_password.encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Incorrect password.")
+    return True

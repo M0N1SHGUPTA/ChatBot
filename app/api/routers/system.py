@@ -47,6 +47,15 @@ async def widget_demo():
     )
 
 
+@router.get("/leads", response_class=HTMLResponse, tags=["Frontend Demo"])
+async def leads_dashboard(c: Container = Depends(get_container)):
+    """Leads dashboard. The page itself holds no data; it asks for the password and sends it to GET /api/leads."""
+    page = c.settings.static_dir / "leads.html"
+    if not page.is_file():
+        raise HTTPException(status_code=404, detail="leads.html not found")
+    return HTMLResponse(page.read_text(encoding="utf-8"))
+
+
 @router.get("/", response_class=HTMLResponse, tags=["Frontend Demo"])
 async def demo_page(c: Container = Depends(get_container)):
     page = c.settings.static_dir / "index.html"

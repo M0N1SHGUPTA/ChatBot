@@ -44,6 +44,7 @@ class Settings:
 
     # Admin
     admin_api_key: str = "admin_secret_key_123"  # change via ADMIN_API_KEY in .env
+    leads_password: str = "7217832050"  # /leads dashboard password; change via LEADS_PASSWORD
 
     @classmethod
     def from_env(cls, load_dotenv_file: bool = True) -> "Settings":
@@ -70,6 +71,7 @@ class Settings:
             leads_db_path=Path(env("LEADS_DB_PATH", str(d.leads_db_path))),
             leads_json_path=Path(env("LEADS_JSON_PATH", str(d.leads_json_path))),
             admin_api_key=env("ADMIN_API_KEY", d.admin_api_key),
+            leads_password=env("LEADS_PASSWORD") or d.leads_password,
         )
 
     def with_overrides(self, **changes) -> "Settings":

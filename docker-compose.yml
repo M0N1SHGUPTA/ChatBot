@@ -15,6 +15,8 @@ services:
       - SERVICE_FQDN_CHATBOT_8000
       - GROQ_API_KEY=${GROQ_API_KEY:?}
       - ADMIN_API_KEY=${ADMIN_API_KEY:-admin_secret_key_123}
+      # Password for the /leads dashboard
+      - LEADS_PASSWORD=${LEADS_PASSWORD:-7217832050}
       - LLM_MODEL=${LLM_MODEL:-openai/gpt-oss-20b}
       - TOP_K=${TOP_K:-5}
       - LEAD_TRIGGER_TURN=${LEAD_TRIGGER_TURN:-2}
